@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PropertyInsurance.Cli/PropertyInsurance.Cli.csproj" />
+    <Project Path="src/PropertyInsurance.Core/PropertyInsurance.Core.csproj" />
+    <Project Path="src/PropertyInsurance.Wpf/PropertyInsurance.Wpf.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/PropertyInsurance.Tests/PropertyInsurance.Tests.csproj" />
+  </Folder>
+</Solution>
