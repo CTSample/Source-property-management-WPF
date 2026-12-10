@@ -1,0 +1,17 @@
+param(
+    [string]$DatabasePath
+)
+
+$ErrorActionPreference = 'Stop'
+$projectRoot = Split-Path -Parent $PSScriptRoot
+Set-Location $projectRoot
+
+. (Join-Path $PSScriptRoot 'Get-DotNetSdk.ps1')
+$dotnet = Get-DotNetSdk
+
+if (-not [string]::IsNullOrWhiteSpace($DatabasePath)) {
+    $env:PROPERTY_INSURANCE_DB = [System.IO.Path]::GetFullPath($DatabasePath)
+}
+
+& $dotnet run --project '.\src\PropertyInsurance.Wpf\PropertyInsurance.Wpf.csproj'
+exit $LASTEXITCODE
